@@ -7,11 +7,20 @@
     "start": "node ./bin/www"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12.0"
   },
   "dependencies": {
     "body-parser": "2.4.0",
+    "connect-flash": "0.1.1",
+    "connect-mongo": "6.0.0",
+    "debug": "4.4.3",
+    "dotenv": "^17.4.2",
     "ejs": "3.1.10",
-    "express": "4.22.3"
+    "express": "4.22.3",
+    "express-session": "1.19.0",
+    "mongoose": "8.24.12",
+    "passport": "0.7.0",
+    "passport-local": "1.0.0",
+    "passport-local-mongoose": "9.2.1"
   }
 }
