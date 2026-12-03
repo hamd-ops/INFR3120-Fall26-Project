@@ -1,0 +1,25 @@
+<div class="mb-3">
+  <label class="form-label" for="name">Item name</label>
+  <input class="form-control" id="name" name="name" value="<%= item.name || '' %>" maxlength="100" required>
+</div>
+<div class="mb-3">
+  <label class="form-label" for="type">Lost or found?</label>
+  <select class="form-select" id="type" name="type" required>
+    <option value="">Choose one</option>
+    <option value="Lost" <%= item.type === 'Lost' ? 'selected' : '' %>>Lost</option>
+    <option value="Found" <%= item.type === 'Found' ? 'selected' : '' %>>Found</option>
+  </select>
+</div>
+<div class="mb-3">
+  <label class="form-label" for="location">Where was it last seen or found?</label>
+  <input class="form-control" id="location" name="location" value="<%= item.location || '' %>" maxlength="150" required>
+</div>
+<div class="mb-3">
+  <label class="form-label" for="date">Date lost or found</label>
+  <input class="form-control" type="date" id="date" name="date" value="<%= item.date || '' %>">
+</div>
+<div class="mb-4">
+  <label class="form-label" for="description">Description</label>
+  <textarea class="form-control" id="description" name="description" rows="3"
+    maxlength="1000" required><%= item.description || '' %></textarea>
+</div>
