@@ -1,15 +1,18 @@
 <header class="site-header" id="home">
-  <nav class="container d-flex justify-content-center">
-
+  <nav class="container d-flex justify-content-center" aria-label="Main navigation">
     <ul class="nav flex-wrap justify-content-center gap-2 gap-md-4">
-      <li class="nav-item">
-        <a class="nav-link rounded active" href="/">Home</a>
-      </li>
-
-      <li class="nav-item">
-        <a class="nav-link rounded" href="/#report">Report an Item</a>
-      </li>
+      <li class="nav-item"><a class="nav-link rounded" href="/">Home</a></li>
+      <li class="nav-item"><a class="nav-link rounded" href="/#items">Reported Items</a></li>
+      <% if (displayName) { %>
+        <li class="nav-item"><a class="nav-link rounded" href="/#report">Report an Item</a></li>
+        <li class="nav-item">
+          <form action="/logout" method="post">
+            <button class="nav-link rounded" type="submit">Logout</button>
+          </form>
+        </li>
+      <% } else { %>
+        <li class="nav-item"><a class="nav-link rounded" href="/login">Login</a></li>
+      <% } %>
     </ul>
-
   </nav>
 </header>
