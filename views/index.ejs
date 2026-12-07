@@ -3,125 +3,64 @@
 
     <div class="col-md-7">
       <h1 class="display-5 mb-3"><%= site.name %></h1>
-
       <p class="lead">
         A place for students to report lost or found items on campus.
       </p>
-
       <p>
         Report something you have lost, or help return an item
         you found around campus.
       </p>
-
       <div class="d-flex flex-wrap gap-2 mt-4">
-        <a class="btn btn-primary px-4" href="#report">
+        <a class="btn btn-primary px-4" href="<%= displayName ? '#report' : '/login' %>">
           Report an Item
         </a>
       </div>
     </div>
-
     <div class="col-md-5 text-center">
       <img class="team-logo img-fluid"
         src="/images/Project_Logo.png"
         alt="Ontario Tech Lost and Found logo">
     </div>
-
   </div>
 </section>
-
 <section class="card page-card p-4 p-md-5" id="items">
   <h2 class="mb-3">Reported Items</h2>
-  <p>
-    Browse lost and found reports below.
-    The AirPods and Wallet are demo examples.
-  </p>
-
+  <% if (items.length === 0) { %>
+    <p class="mb-0">No reports yet.</p>
+  <% } %>
   <div class="row g-4">
-
     <% for (let i = 0; i < items.length; i++) { %>
-
+      <% let item = items[i]; %>
       <div class="col-md-6">
-        <div class="page-card p-4">
-          <h3 class="h4"><%= items[i].name %></h3>
-
-          <p>Type: <%= items[i].type %></p>
-          <p>Location: <%= items[i].location %></p>
-          <p class="mb-0">
-            Description: <%= items[i].description %>
-          </p>
-        </div>
+        <article class="page-card p-4 h-100 mb-0">
+          <h3 class="h4"><%= item.name %></h3>
+          <p>Type: <%= item.type %></p>
+          <p>Location: <%= item.location %></p>
+          <% if (item.date) { %><p>Date: <%= item.date %></p><% } %>
+          <p class="mb-0"><%= item.description %></p>
+          <% if (item.canEdit) { %>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <a class="btn btn-outline-primary" href="/items/<%= item._id %>/edit">Edit</a>
+              <form action="/items/<%= item._id %>/delete" method="post"
+                onsubmit="return confirm('Delete this report?');">
+                <button class="btn btn-outline-danger" type="submit">Delete</button>
+              </form>
+            </div>
+          <% } %>
+        </article>
       </div>
-
     <% } %>
-
   </div>
 </section>
-
-<section class="card page-card p-4 p-md-5" id="report">
-  <h2 class="mb-3">Report an Item</h2>
-
-  <% if (message != '') { %>
-    <p class="mb-3"><%= message %></p>
-  <% } %>
-
-  <form action="/report" method="post">
-
-    <div class="mb-3">
-      <label class="form-label" for="name">
-        Item name
-      </label>
-
-      <input class="form-control"
-        type="text"
-        id="name"
-        name="name"
-        required>
-    </div>
-
-    <div class="mb-3">
-      <label class="form-label" for="type">
-        Lost or found?
-      </label>
-
-      <select class="form-control"
-        id="type"
-        name="type"
-        required>
-        <option value="">Choose one</option>
-        <option value="Lost">Lost</option>
-        <option value="Found">Found</option>
-      </select>
-    </div>
-
-    <div class="mb-3">
-      <label class="form-label" for="location">
-        Where was it last seen or found?
-      </label>
-
-      <input class="form-control"
-        type="text"
-        id="location"
-        name="location"
-        required>
-    </div>
-
-    <div class="mb-4">
-      <label class="form-label" for="description">
-        Description
-      </label>
-
-      <textarea class="form-control"
-        id="description"
-        name="description"
-        rows="3"
-        required></textarea>
-    </div>
-
-    <div class="d-flex flex-wrap gap-3">
-      <button class="btn btn-primary px-4" type="submit">
-        Submit Report
-      </button>
-    </div>
-
-  </form>
-</section>
+<% if (displayName) { %>
+  <section class="card page-card p-4 p-md-5" id="report">
+    <h2 class="mb-3">Report an Item</h2>
+    <% if (message) { %>
+      <p class="alert alert-danger" role="alert"><%= message %></p>
+    <% } %>
+    <form action="/report" method="post">
+      <%- include('items/fields', { item: {} }) %>
+      <button class="btn btn-primary px-4" type="submit">Submit Report</button>
+    </form>
+  </section>
+<% } %>
