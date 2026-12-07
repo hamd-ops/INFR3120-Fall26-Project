@@ -18,23 +18,17 @@ function reportData(body = {}) {
     description: body.description
   };
 }
-
-
 function reportForView(item, user) {
   let report = reportData(item);
   report._id = item.id;
   report.canEdit = Boolean(user);
   return report;
 }
-
-
 function notFound(res) {
   let message = 'Report not found.';
   if (res.locals.isApi) return res.status(404).json({ message: message });
-  res.status(404).render('layout', { title: 'Report not found', page: 'error', message: message });
+  res.status(404).send(message);
 }
-
-
 function validationError(err, req, res, next, page) {
   if (err.name !== 'ValidationError') return next(err);
   let message = 'Check the report fields and try again.';
@@ -48,15 +42,16 @@ router.get(['/', '/items'], async function(req, res, next) {
     let items = reports.map(item => reportForView(item, req.user));
     if (res.locals.isApi) return res.json(items);
     res.render('layout', {
-      title: 'Home', page: 'index', items: items, message: req.flash('itemMessage')[0] || ''
+      title: 'Home',
+      page: 'index',
+      items: items,
+      message: req.flash('itemMessage')[0] || ''
     });
   }
   catch (err) {
     next(err);
   }
 });
-
-
 router.post('/report', requireAuth, async function(req, res, next) {
   try {
     let item = new Item(reportData(req.body));
@@ -68,8 +63,6 @@ router.post('/report', requireAuth, async function(req, res, next) {
     validationError(err, req, res, next, '/#report');
   }
 });
-
-
 router.get('/items/:id/edit', requireAuth, async function(req, res, next) {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) return notFound(res);
@@ -77,15 +70,16 @@ router.get('/items/:id/edit', requireAuth, async function(req, res, next) {
     if (!item) return notFound(res);
     if (res.locals.isApi) return res.json(reportForView(item, req.user));
     res.render('layout', {
-      title: 'Edit Report', page: 'items/edit', item: item, message: req.flash('itemMessage')[0] || ''
+      title: 'Edit Report',
+      page: 'items/edit',
+      item: item,
+      message: req.flash('itemMessage')[0] || ''
     });
   }
   catch (err) {
     next(err);
   }
 });
-
-
 router.post('/items/:id/edit', requireAuth, async function(req, res, next) {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) return notFound(res);
