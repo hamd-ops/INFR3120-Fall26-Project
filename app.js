@@ -80,14 +80,18 @@ app.use('/', indexRouter);
 app.use(function(req, res) {
   let message = 'The page could not be found.';
   if (res.locals.isApi) return res.status(404).json({ message: message });
-  res.status(404).render('layout', { title: 'Page not found', page: 'error', message: message });
+  res.status(404).send(message);
 });
 app.use(function(err, req, res, next) {
   if (res.headersSent) return next(err);
   let status = err.status === 400 ? 400 : 500;
-  let message = status === 400 ? 'The request could not be read.' : 'Something went wrong. Please try again.';
+  let message = status === 400
+    ? 'The request could not be read.'
+    : 'Something went wrong. Please try again.';
+
   console.error(err.name);
   if (res.locals.isApi) return res.status(status).json({ message: message });
-  res.status(status).render('layout', { title: 'Error', page: 'error', message: message });
+  res.status(status).send(message);
 });
+
 module.exports = app;
